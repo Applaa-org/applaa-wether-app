@@ -11,6 +11,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Index from "./pages/Index";
+import WeatherDashboard from "./pages/WeatherDashboard";
 
 const queryClient = new QueryClient();
 
@@ -34,8 +35,15 @@ const indexRoute = createTanStackRoute({
   component: Index,
 })
 
+// Create weather dashboard route
+const weatherRoute = createTanStackRoute({
+  getParentRoute: () => rootRoute,
+  path: '/weather',
+  component: WeatherDashboard,
+})
+
 // Create route tree
-const routeTree = rootRoute.addChildren([indexRoute])
+const routeTree = rootRoute.addChildren([indexRoute, weatherRoute])
 
 // Create router with proper TypeScript configuration
 const router = createRouter({ 
@@ -54,4 +62,3 @@ declare module '@tanstack/react-router' {
 const App = () => <RouterProvider router={router} />
 
 export default App;
-
